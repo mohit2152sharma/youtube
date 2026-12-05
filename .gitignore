@@ -32,3 +32,18 @@ archive
 *.prin
 *.cfa
 *.pek
+
+# Canvas Commons project (repo root)
+node_modules
+/output/
+/dist/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
