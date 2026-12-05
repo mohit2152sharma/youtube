@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "react"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "ignorePatterns": [
+    "archive/**",
+    "dist/**",
+    "output/**",
+    ".agents/**",
+    ".claude/**"
+  ],
+  "rules": {
+    "react/react-in-jsx-scope": "off"
+  }
+}

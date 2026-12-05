@@ -1,23 +1,27 @@
 {
-  "name": "tokenisation-video",
+  "name": "youtube-videos",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "scripts": {
-    "start": "vite",
-    "serve": "vite",
-    "build": "tsc && vite build",
-    "new-video": "node scripts/new-video.mjs"
-  },
-  "dependencies": {
-    "@canvas-commons/core": "^0.4.0",
-    "@canvas-commons/2d": "^0.4.0"
+    "start": "bun scripts/gen-videos.mjs && remotion studio src/index.ts",
+    "render": "bun scripts/render.mjs",
+    "new-video": "bun scripts/new-video.mjs",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "bun scripts/gen-videos.mjs && tsc --noEmit"
   },
   "devDependencies": {
-    "@canvas-commons/editor": "^0.4.0",
-    "@canvas-commons/vite-plugin": "^0.4.0",
-    "@canvas-commons/webcodecs": "^0.4.0",
-    "typescript": "^5.2.2",
-    "vite": "^8.0.0"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.548"
   }
 }

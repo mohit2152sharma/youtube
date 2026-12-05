@@ -1,10 +1,10 @@
-// Scaffold a new video: npm run new-video -- <slug>
+// Scaffold a new video: bun run new-video <slug>
 import {cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 
 const slug = process.argv[2];
 if (!slug || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
-  console.error('Usage: npm run new-video -- <slug>   (lowercase letters, digits, dashes)');
+  console.error('Usage: bun run new-video <slug>   (lowercase letters, digits, dashes)');
   process.exit(1);
 }
 
@@ -25,4 +25,5 @@ const fill = dir => {
 };
 fill(dest);
 
-console.log(`Created ${dest}. Run npm start and pick it in the project list.`);
+await import('./gen-videos.mjs');
+console.log(`Created ${dest}. Run bun start to open it in Remotion Studio, or bun run render ${slug}.`);

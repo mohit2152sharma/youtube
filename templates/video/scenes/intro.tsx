@@ -1,9 +1,11 @@
-import {makeScene2D} from '@canvas-commons/2d';
-import {heading, setup} from '../../../shared/components';
+import {Background, Caption, Heading} from '../../../shared/components';
 import {C} from '../theme';
 
-export default makeScene2D(function* (view) {
-  const caption = setup(view);
-  yield* heading(view, '__NAME__', C.accent);
-  yield* caption('Replace this scene with your first one.', 2);
-});
+export function Intro() {
+  return (
+    <Background>
+      <Heading text="__NAME__" color={C.accent} />
+      <Caption text="Replace this scene with your first one." delay={20} />
+    </Background>
+  );
+}
