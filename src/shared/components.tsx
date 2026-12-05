@@ -1,120 +1,61 @@
-import {Layout, Rect, Txt, View2D} from '@canvas-commons/2d';
-import {
-  Reference,
-  ThreadGenerator,
-  all,
-  createRef,
-  easeOutBack,
-  waitFor,
-} from '@canvas-commons/core';
-import {C, MONO, SANS} from './theme';
+import type {ReactNode} from 'react';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {C, SANS} from './theme';
 
-/** Full-screen background plus a caption bar, returns caption controller. */
-export function setup(view: View2D) {
-  view.add(<Rect width={1920} height={1080} fill={C.bg} />);
-  const cap = createRef<Txt>();
-  view.add(
-    <Layout y={440} width={1700} layout justifyContent="center">
-      <Txt
-        ref={cap}
-        text=""
-        fontFamily={SANS}
-        fontSize={34}
-        fill={C.muted}
-        textAlign="center"
-        textWrap
-        width={1700}
-      />
-    </Layout>,
-  );
-  return function* caption(text: string, hold = 0): ThreadGenerator {
-    if (cap().text() !== '') yield* cap().opacity(0, 0.25);
-    cap().text(text);
-    yield* cap().opacity(1, 0.35);
-    if (hold) yield* waitFor(hold);
-  };
-}
-
-export function* heading(
-  view: View2D,
-  text: string,
-  color: string,
-): ThreadGenerator {
-  const ref = createRef<Txt>();
-  view.add(
-    <Txt
-      ref={ref}
-      text={text}
-      y={-430}
-      fontFamily={SANS}
-      fontWeight={700}
-      fontSize={64}
-      fill={color}
-      opacity={0}
-      scale={0.9}
-    />,
-  );
-  yield* all(ref().opacity(1, 0.5), ref().scale(1, 0.5, easeOutBack));
-}
-
-/** A labelled stat badge like "Tokens 25". */
-export function Stat({
-  label,
-  value,
-  color,
-  refs,
-}: {
-  label: string;
-  value: string;
-  color: string;
-  refs?: Reference<Rect>;
-}) {
+/** Full-frame background in the base palette. */
+export function Background({children}: {children?: ReactNode}) {
   return (
-    <Rect
-      ref={refs}
-      layout
-      direction="column"
-      alignItems="center"
-      padding={[16, 28]}
-      radius={14}
-      fill={C.panel}
-      stroke={color}
-      lineWidth={2}
-      gap={6}
+    <AbsoluteFill style={{backgroundColor: C.bg, color: C.text, fontFamily: SANS}}>
+      {children}
+    </AbsoluteFill>
+  );
+}
+
+/** Title near the top that springs in, starting `delay` frames into the scene. */
+export function Heading({text, color, delay = 0}: {text: string; color: string; delay?: number}) {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const progress = spring({frame: frame - delay, fps, config: {damping: 12}});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 80,
+        width: '100%',
+        textAlign: 'center',
+        fontSize: 64,
+        fontWeight: 700,
+        color,
+        opacity: progress,
+        transform: `scale(${interpolate(progress, [0, 1], [0.9, 1])})`,
+      }}
     >
-      <Txt text={label} fontFamily={SANS} fontSize={26} fill={C.muted} />
-      <Txt
-        text={value}
-        fontFamily={MONO}
-        fontWeight={700}
-        fontSize={48}
-        fill={color}
-      />
-    </Rect>
+      {text}
+    </div>
   );
 }
 
-/** Bullet list item: coloured mark + text. */
-export function Bullet({
-  text,
-  color,
-  refs,
-}: {
-  text: string;
-  color: string;
-  refs?: Reference<Layout>;
-}) {
+/** Caption at the bottom that fades in, starting `delay` frames into the scene. */
+export function Caption({text, delay = 0}: {text: string; delay?: number}) {
+  const frame = useCurrentFrame();
+  const opacity = interpolate(frame - delay, [0, 10], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
   return (
-    <Layout ref={refs} layout direction="row" gap={20} alignItems="center" opacity={0}>
-      <Rect size={18} radius={4} fill={color} />
-      <Txt text={text} fontFamily={SANS} fontSize={38} fill={C.text} />
-    </Layout>
+    <div
+      style={{
+        position: 'absolute',
+        bottom: 80,
+        left: 110,
+        right: 110,
+        textAlign: 'center',
+        fontSize: 34,
+        color: C.muted,
+        opacity,
+      }}
+    >
+      {text}
+    </div>
   );
-}
-
-/** Pop a node in from zero scale. */
-export function* pop(node: Layout, t = 0.35): ThreadGenerator {
-  node.scale(0);
-  node.opacity(1);
-  yield* node.scale(1, t, easeOutBack);
 }

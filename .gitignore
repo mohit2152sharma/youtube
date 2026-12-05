@@ -32,7 +32,7 @@ media
 *.cfa
 *.pek
 
-# Canvas Commons project (repo root)
+# Project build and render output (repo root)
 node_modules
 /output/
 /dist/
@@ -46,3 +46,7 @@ node_modules
 *.njsproj
 *.sln
 *.sw?
+
+# Remotion
+/out/
+/src/videos.generated.ts
