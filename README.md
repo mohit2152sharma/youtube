@@ -1,9 +1,10 @@
 # YouTube videos
 
-Source for animated videos. This README covers the
-[Canvas Commons](https://github.com/canvas-commons/canvas-commons) videos at the
-repo root; the repo also holds other tooling (Python/manim scripts at the root,
-`js-animations/motion-canvas/`, `slidev/`).
+Source for animated videos, made with
+[Canvas Commons](https://github.com/canvas-commons/canvas-commons).
+
+Earlier videos and tooling (Python/manim scripts, Motion Canvas, Slidev, analysis
+notebooks) are kept unchanged in [`archive/`](archive/).
 
 ## Run
 
