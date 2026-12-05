@@ -6,7 +6,8 @@
   "scripts": {
     "start": "vite",
     "serve": "vite",
-    "build": "tsc && vite build"
+    "build": "tsc && vite build",
+    "new-video": "node scripts/new-video.mjs"
   },
   "dependencies": {
     "@canvas-commons/core": "^0.4.0",
