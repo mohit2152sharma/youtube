@@ -7,9 +7,10 @@ import {
   sequence,
   waitFor,
 } from '@canvas-commons/core';
-import {Stat, Tile, heading, pop, setup, show} from '../../../shared/components';
+import {Stat, heading, pop, setup} from '../../../shared/components';
+import {Tile, show} from '../components';
 import {applyMerge, labeller, occurrences, train} from '../bpe';
-import {C, MONO, SANS, SENTENCE} from '../../../shared/theme';
+import {C, MONO, SANS, SENTENCE} from '../theme';
 
 const enc = new TextEncoder();
 const WORDS = SENTENCE.split(' ').map((w, i) => [...enc.encode(i ? ' ' + w : w)]);

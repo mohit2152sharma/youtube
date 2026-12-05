@@ -7,8 +7,9 @@ import {
   sequence,
   waitFor,
 } from '@canvas-commons/core';
-import {Bullet, Stat, Tile, heading, pop, setup} from '../../../shared/components';
-import {BYTES, C, MONO, SANS, SENTENCE} from '../../../shared/theme';
+import {Bullet, Stat, heading, pop, setup} from '../../../shared/components';
+import {Tile} from '../components';
+import {BYTES, C, MONO, SANS, SENTENCE} from '../theme';
 
 const WORDS = SENTENCE.split(' ');
 

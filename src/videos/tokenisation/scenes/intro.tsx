@@ -7,7 +7,7 @@ import {
   waitFor,
 } from '@canvas-commons/core';
 import {setup} from '../../../shared/components';
-import {C, MONO, SANS} from '../../../shared/theme';
+import {C, MONO, SANS} from '../theme';
 
 export default makeScene2D(function* (view) {
   const caption = setup(view);
