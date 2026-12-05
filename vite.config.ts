@@ -3,5 +3,5 @@ import canvasCommons from '@canvas-commons/vite-plugin';
 import webcodecs from '@canvas-commons/webcodecs';
 
 export default defineConfig({
-  plugins: [canvasCommons(), webcodecs()],
+  plugins: [canvasCommons({project: './src/videos/*/project.ts'}), webcodecs()],
 });

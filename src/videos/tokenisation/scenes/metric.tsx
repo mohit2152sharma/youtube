@@ -1,7 +1,7 @@
 import {Layout, Line, Rect, Txt, makeScene2D} from '@canvas-commons/2d';
 import {all, createRef, sequence, waitFor} from '@canvas-commons/core';
-import {heading, pop, setup} from '../lib/components';
-import {BYTES, C, MONO, SANS, SENTENCE} from '../lib/theme';
+import {heading, pop, setup} from '../../../shared/components';
+import {BYTES, C, MONO, SANS, SENTENCE} from '../../../shared/theme';
 
 export default makeScene2D(function* (view) {
   const caption = setup(view);

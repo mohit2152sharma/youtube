@@ -1,7 +1,7 @@
 import {Layout, Rect, Txt, makeScene2D} from '@canvas-commons/2d';
 import {all, createRef, sequence, waitFor} from '@canvas-commons/core';
-import {heading, setup} from '../lib/components';
-import {C, MONO, SANS} from '../lib/theme';
+import {heading, setup} from '../../../shared/components';
+import {C, MONO, SANS} from '../../../shared/theme';
 
 const COLS = [
   {title: 'Approach', w: 260},
